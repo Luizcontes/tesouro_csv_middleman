@@ -3,6 +3,7 @@
 Cloudflare Worker that refreshes the Tesouro Direto CSV once a day and serves
 the latest successful copy as a download.
 
+
 ## Configuration
 
 `wrangler.jsonc` configures the Worker, its `CSV_STORE` KV binding, and a daily
