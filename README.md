@@ -15,18 +15,16 @@ The current binding is `CSV_STORE`, connected to `TESOURO_CSV`.
 
 ## Download URL
 
-After adding a custom domain to the Worker in Cloudflare, download the CSV at:
-
-`https://<your-worker-domain>/tesourotaxasresgate`
+[Download the latest CSV](https://tesouro-csv-middleman.contesluiz88.workers.dev/tesourotaxasresgate)
 
 The response downloads as `rendimento-resgatar.csv`. The endpoint is public.
 
 ## Deploy
 
 The Cloudflare Git integration should deploy the Worker from this repository
-using `wrangler.jsonc` and `src/index.js`. The Worker name in Cloudflare must be
-`tesouro-csv-middleman`. After deployment, add the desired custom domain under
-the Worker’s **Settings → Domains & Routes**.
+using `wrangler.jsonc` and `src/index.js`. The Worker name in Cloudflare is
+`tesouro-csv-middleman`. It is currently available on its `workers.dev` URL;
+you can optionally add a custom domain under **Settings → Domains & Routes**.
 
 Scheduled failures are surfaced in the Worker logs and do not replace the
 previous KV value. Configure a separate Cloudflare notification if you need an
