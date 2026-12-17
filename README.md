@@ -18,6 +18,9 @@ The current binding is `CSV_STORE`, connected to `TESOURO_CSV`.
 [Download the latest CSV](https://tesouro-csv-middleman.contesluiz88.workers.dev/tesourotaxasresgate)
 
 The response downloads as `rendimento-resgatar.csv`. The endpoint is public.
+If KV is empty, the first request downloads, stores, and returns the CSV. If
+the download fails, the endpoint responds with HTTP 502 and a diagnostic reason.
+The daily cron uses the same download-and-store logic.
 
 ## Deploy
 
