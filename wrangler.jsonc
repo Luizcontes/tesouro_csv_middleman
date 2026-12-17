@@ -1,0 +1,14 @@
+{
+  "name": "tesouro-csv-middleman",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-17",
+  "kv_namespaces": [
+    {
+      "binding": "CSV_STORE",
+      "id": "c91719d7d70841f9a72cdb2fea261ee9"
+    }
+  ],
+  "triggers": {
+    "crons": ["0 2 * * *"]
+  }
+}
