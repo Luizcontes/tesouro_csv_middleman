@@ -92,6 +92,22 @@ export default {
 
   async scheduled(controller, env) {
     const scheduledAt = new Date(controller.scheduledTime);
-    await downloadAndStoreCsv(env, scheduledAt);
+    try {
+      await downloadAndStoreCsv(env, scheduledAt);
+    } catch (error) {
+      console.error("Scheduled CSV refresh failed", {
+        cron: controller.cron,
+        scheduledAt: scheduledAt.toISOString(),
+        error:
+          error instanceof Error
+            ? {
+                name: error.name,
+                message: error.message,
+                stack: error.stack,
+              }
+            : String(error),
+      });
+      throw error;
+    }
   },
 };
